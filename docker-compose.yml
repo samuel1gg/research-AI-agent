@@ -1,0 +1,36 @@
+version: "3.9"
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - USE_LOCAL_EMBEDDINGS=${USE_LOCAL_EMBEDDINGS:-true}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-all-MiniLM-L6-v2}
+      - CHROMA_PERSIST_DIR=/data/chroma
+      - AGENT_LLM_MODEL=${AGENT_LLM_MODEL:-gpt-4o-mini}
+      - MCP_SERVER_URL=http://mcp_server:8001/mcp
+    volumes:
+      - chroma_data:/data
+    depends_on:
+      - mcp_server
+    restart: unless-stopped
+
+  mcp_server:
+    build: .
+    command: ["python", "-m", "mcp_server.server"]
+    environment:
+      - MCP_TRANSPORT=http
+      - MCP_PORT=8001
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - USE_LOCAL_EMBEDDINGS=${USE_LOCAL_EMBEDDINGS:-true}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-all-MiniLM-L6-v2}
+      - CHROMA_PERSIST_DIR=/data/chroma
+      - AGENT_LLM_MODEL=${AGENT_LLM_MODEL:-gpt-4o-mini}
+    volumes:
+      - chroma_data:/data
+    restart: unless-stopped
+
+volumes:
+  chroma_data:

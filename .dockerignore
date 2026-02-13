@@ -1,0 +1,10 @@
+.venv
+venv
+__pycache__
+.env
+.git
+*.md
+data/chroma
+.egg-info
+dist
+.wheels

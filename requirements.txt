@@ -1,0 +1,28 @@
+# Core API
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+
+# LangChain + LangGraph (RAG + Agentic)
+langchain>=0.1.0
+langchain-openai>=0.0.5
+langchain-community>=0.0.20
+langgraph>=0.0.20
+
+# Vector store + embeddings
+chromadb>=0.4.22
+sentence-transformers>=2.2.2
+
+# Config + HTTP
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+python-multipart>=0.0.6
+httpx>=0.26.0
+
+# Document processing
+pypdf>=3.17.0
+tiktoken>=0.5.2
+
+# MCP (Model Context Protocol): server exposes tools, client loads them into the agent
+fastmcp>=2.0.0
+langchain-mcp-adapters>=0.1.0
+mcp>=1.0.0
